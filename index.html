@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>水果英文測驗</title>
+    <style>
+        body { font-family: 'Microsoft JhengHei', sans-serif; text-align: center; background-color: #f4f7f6; padding: 50px; }
+        .card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); display: inline-block; min-width: 300px; }
+        img { width: 150px; height: 150px; object-fit: contain; margin-bottom: 20px; }
+        input { padding: 12px; font-size: 18px; width: 80%; border: 2px solid #ddd; border-radius: 8px; outline: none; }
+        input:focus { border-color: #28a745; }
+        button { padding: 12px 25px; font-size: 18px; margin-top: 15px; cursor: pointer; background: #28a745; color: white; border: none; border-radius: 8px; transition: 0.3s; }
+        button:hover { background: #218838; }
+        #msg { margin-top: 20px; font-weight: bold; font-size: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2 id="title">第 1 題：這是什麼？</h2>
+        <img id="fruitImg" src="https://cdn-icons-png.flaticon.com/512/415/415733.png" alt="水果">
+        <br>
+        <input type="text" id="userInput" placeholder="請輸入英文單字..." autofocus>
+        <br>
+        <button onclick="check()">提交答案</button>
+        <p id="msg"></p>
+    </div>
+
+    <script>
+        // 這裡設定題目：圖片網址、正確答案
+        const questions = [
+            { img: "https://cdn-icons-png.flaticon.com/512/415/415733.png", ans: "apple" },
+            { img: "https://cdn-icons-png.flaticon.com/512/682/682431.png", ans: "banana" }
+        ];
+
+        let currentIdx = 0;
+
+        function check() {
+            const input = document.getElementById('userInput');
+            const userVal = input.value.toLowerCase().trim();
+            const msg = document.getElementById('msg');
+
+            if (userVal === questions[currentIdx].ans) {
+                msg.style.color = "green";
+                msg.textContent = "✅ 太棒了！答對了！";
+                
+                // 延遲一秒後跳下一題
+                setTimeout(() => {
+                    currentIdx++;
+                    if (currentIdx < questions.length) {
+                        nextQuestion();
+                    } else {
+                        finish();
+                    }
+                }, 1000);
+            } else {
+                msg.style.color = "red";
+                msg.textContent = "❌ 寫錯囉，再試一次！";
+            }
+        }
+
+        function nextQuestion() {
+            document.getElementById('title').textContent = `第 ${currentIdx + 1} 題：這是什麼？`;
+            document.getElementById('fruitImg').src = questions[currentIdx].img;
+            document.getElementById('userInput').value = "";
+            document.getElementById('msg').textContent = "";
+        }
+
+        function finish() {
+            document.querySelector('.card').innerHTML = "<h1>🎊 恭喜全部完成！</h1><p>你已經學會蘋果和香蕉的單字了！</p><button onclick='location.reload()'>再玩一次</button>";
+        }
+    </script>
+</body>
+</html>
